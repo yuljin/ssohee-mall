@@ -15,6 +15,9 @@ import {
 } from "lucide-react";
 import { FormEvent, useMemo, useState } from "react";
 import { Countdown } from "@/components/countdown";
+import Link from "next/link";
+import { archivedDrops } from "@/modules/drop/demo-data";
+import { Bloom, Print } from "./print";
 import { ProductFlatlay } from "@/components/product-flatlay";
 import { RewardProgress } from "@/components/reward-progress";
 import {
@@ -136,14 +139,13 @@ export function DropExperience({ drop }: { drop: Drop }) {
           </div>
           <ProductFlatlay drop={drop} />
           <div className="visual-caption">
-            <span>이번 주의 조합</span>
-            <span>01 / 01</span>
+            <span>Forest<br />Morning</span>
           </div>
         </div>
 
         <div className="purchase-column">
           <div className="purchase-inner">
-            <p className="eyebrow">7 DAYS PREORDER</p>
+            <p className="eyebrow">이번 주 한 벌　 /　 7일 프리오더</p>
             <h1 id="product-results" tabIndex={-1}>{drop.title}</h1>
             <p className="subtitle">{drop.subtitle}</p>
 
@@ -152,7 +154,7 @@ export function DropExperience({ drop }: { drop: Drop }) {
               {drop.compareAtPrice ? (
                 <del>{formatWon(drop.compareAtPrice)}</del>
               ) : null}
-              <span>세트 구성</span>
+              <span>3종 세트</span>
             </div>
 
             <div className="deadline-block">
@@ -350,11 +352,11 @@ export function DropExperience({ drop }: { drop: Drop }) {
             </div>
           </dl>
         </div>
-        <div className="detail-visual">
-          <span className="texture fabric-one" />
-          <span className="texture fabric-two" />
-          <span className="texture fabric-three" />
-          <p>soft layers<br />for little days</p>
+        <div className="look-poster" aria-hidden="true">
+          <span>HANBEOL　/　WEEKLY LOOK</span>
+          <b>Ready<br />to play!</b>
+          <Bloom />
+          <span>NO. {String(drop.sequence).padStart(2, "0")}</span>
         </div>
       </section>
 
@@ -398,6 +400,19 @@ export function DropExperience({ drop }: { drop: Drop }) {
           </details>
         </section>
       </div>
+
+      <section className="past-looks" aria-label="지난 한 벌">
+        <h2>지난 한 벌</h2>
+        <div>
+          {archivedDrops.map((look) => (
+            <Link key={look.slug} href={`/archive#${look.slug}`}>
+              <Print slug={look.slug} />
+              <strong>{look.title}</strong>
+              <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <div className="mobile-purchase-bar">
         <div>

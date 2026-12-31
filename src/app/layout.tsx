@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { ProductSkipLink } from "@/components/product-skip-link";
 import Link from "next/link";
 import { Instagram, ShoppingBag } from "lucide-react";
+import { ShopNav } from "@/components/shop-nav";
+import { Bloom } from "@/components/print";
 import "./globals.css";
+import "./storefront.css";
 
 export const metadata: Metadata = {
   title: {
@@ -23,13 +26,9 @@ export default function RootLayout({
         <ProductSkipLink />
         <header className="site-header">
           <Link className="brand" href="/" aria-label="한벌 홈">
-            한벌
+            <Bloom />hanbeol
           </Link>
-          <nav className="desktop-nav" aria-label="주요 메뉴">
-            <Link href="/">이번 주</Link>
-            <Link href="/archive">지난 한 벌</Link>
-            <Link href="/about">이용 안내</Link>
-          </nav>
+          <ShopNav />
           <div className="header-actions">
             <a
               className="icon-button"
@@ -47,14 +46,14 @@ export default function RootLayout({
               aria-label="주문 조회"
               title="주문 조회"
             >
-              <ShoppingBag size={19} />
+              <ShoppingBag size={19} /> 주문 조회
             </Link>
           </div>
         </header>
         {children}
         <footer className="site-footer">
           <div>
-            <strong>한벌</strong>
+            <strong>hanbeol</strong>
             <p>매주 하나의 키즈 코디를 고릅니다.</p>
           </div>
           <div className="footer-links">
