@@ -18,7 +18,7 @@ export default function ArchivePage() {
           신청할 수 있어요.
         </p>
       </header>
-      <div className="archive-grid">
+      <div className="archive-grid" role="region" aria-label="지난 한 벌 목록" id="product-results" tabIndex={-1}>
         {archivedDrops.map((drop) => (
           <article className="archive-item" key={drop.slug}>
             <div

@@ -144,7 +144,7 @@ export function DropExperience({ drop }: { drop: Drop }) {
         <div className="purchase-column">
           <div className="purchase-inner">
             <p className="eyebrow">7 DAYS PREORDER</p>
-            <h1>{drop.title}</h1>
+            <h1 id="product-results" tabIndex={-1}>{drop.title}</h1>
             <p className="subtitle">{drop.subtitle}</p>
 
             <div className="price-row">

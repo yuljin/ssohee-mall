@@ -2804,3 +2804,40 @@ svg {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.product-skip {
+  position: fixed;
+  top: 10px;
+  left: 12px;
+  z-index: 1000;
+  transform: translateY(-150%);
+  background: var(--forest-deep);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 8px;
+}
+
+.product-skip:focus {
+  transform: none;
+}
+
+#product-results {
+  scroll-margin-top: 90px;
+}
+
+#product-results:focus-visible {
+  outline: 3px solid var(--forest);
+  outline-offset: 4px;
+}
+
+.product-photo .product-zoom img {
+  object-fit: contain;
+}
+
+html:has(.product-zoom[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

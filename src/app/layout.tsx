@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ProductSkipLink } from "@/components/product-skip-link";
 import Link from "next/link";
 import { Instagram, ShoppingBag } from "lucide-react";
 import "./globals.css";
@@ -19,6 +20,7 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body>
+        <ProductSkipLink />
         <header className="site-header">
           <Link className="brand" href="/" aria-label="한벌 홈">
             한벌

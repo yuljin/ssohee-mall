@@ -1,5 +1,6 @@
 "use client";
 
+import { ProductImageViewer } from "./product-image-viewer";
 import { X } from "lucide-react";
 import Image from "next/image";
 import { type CSSProperties, useState } from "react";
@@ -24,13 +25,20 @@ export function ProductFlatlay({ drop, interactive = true }: ProductFlatlayProps
       <div
         className="product-flatlay product-photo"
       >
-        <Image
-          src="/images/forest-morning-look-model.png"
-          alt="크림 가디건, 세이지 티셔츠, 차콜 팬츠와 그린 미니백을 착용한 아이"
-          fill
-          priority
-          sizes="(max-width: 820px) 100vw, 58vw"
-        />
+        {interactive ? (
+          <ProductImageViewer
+            name="크림 가디건, 세이지 티셔츠, 차콜 팬츠와 그린 미니백 착용 사진"
+            src="/images/forest-morning-look-model.png"
+          />
+        ) : (
+          <Image
+            src="/images/forest-morning-look-model.png"
+            alt="크림 가디건, 세이지 티셔츠, 차콜 팬츠와 그린 미니백을 착용한 아이"
+            fill
+            priority
+            sizes="(max-width: 820px) 100vw, 58vw"
+          />
+        )}
         {interactive ? (
           <div className="look-tag-layer" aria-label={`${drop.title} 구성품 상세`}>
             {drop.lookItems.map((item) => (
