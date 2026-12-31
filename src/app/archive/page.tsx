@@ -1,3 +1,4 @@
+import { Print } from "@/components/print";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { archivedDrops } from "@/modules/drop/demo-data";
@@ -20,13 +21,11 @@ export default function ArchivePage() {
       </header>
       <div className="archive-grid" role="region" aria-label="지난 한 벌 목록" id="product-results" tabIndex={-1}>
         {archivedDrops.map((drop) => (
-          <article className="archive-item" key={drop.slug}>
+          <article className="archive-item" id={drop.slug} key={drop.slug}>
             <div
               className="archive-visual"
-              style={{
-                background: `linear-gradient(145deg, ${drop.palette[0]} 0 45%, ${drop.palette[1]} 45% 72%, ${drop.palette[2]} 72%)`,
-              }}
             >
+              <Print slug={drop.slug} />
               <span>SOLD OUT</span>
               <strong>{String(drop.sequence).padStart(2, "0")}</strong>
             </div>

@@ -36,3 +36,23 @@ test("fit, zoom, close and reopen the look", async ({ page }) => {
   await modal.getByRole("button", { name: "확대 보기 닫기" }).click();
   await expect(modal).toBeHidden();
 });
+
+test("weekly shop navigation remains accessible on small screens", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "주요 메뉴" });
+  for (const label of ["지난 한 벌", "이용 안내", "이번 주"]) {
+    const link = nav.getByRole("link", { name: label });
+    await link.click();
+    await expect(link).toHaveAttribute("aria-current", "page");
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  await page.getByRole("link", { name: "주문 조회", exact: true }).first().click();
+  await expect(page.getByRole("heading", { name: "주문 조회" })).toBeVisible();
+});
+
+test("open the matching past look from the weekly shop", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "타이니 트래블러 백" }).click();
+  await expect(page).toHaveURL(/archive#tiny-traveler-bag$/);
+  await expect(page.locator("#tiny-traveler-bag")).toBeInViewport();
+});
